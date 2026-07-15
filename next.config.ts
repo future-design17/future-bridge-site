@@ -1,7 +1,19 @@
 import type { NextConfig } from "next";
 
+const repositoryName = process.env.GITHUB_REPOSITORY?.split("/")[1];
+const isProjectPage =
+  process.env.GITHUB_ACTIONS === "true" &&
+  repositoryName !== undefined &&
+  !repositoryName.endsWith(".github.io");
+const githubPagesBasePath = isProjectPage ? `/${repositoryName}` : undefined;
+
 const nextConfig: NextConfig = {
-  /* config options here */
+  output: "export",
+  basePath: githubPagesBasePath,
+  assetPrefix: githubPagesBasePath,
+  images: {
+    unoptimized: true,
+  },
 };
 
 export default nextConfig;
