@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
   output: "export",
   basePath: githubPagesBasePath,
   assetPrefix: githubPagesBasePath,
+  env: {
+    NEXT_PUBLIC_SITE_BASE_PATH: githubPagesBasePath ?? "",
+  },
   images: {
     unoptimized: true,
   },

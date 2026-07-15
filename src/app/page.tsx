@@ -67,6 +67,7 @@ const contactBubbles = [
 const revealBase = "opacity-0 translate-y-8 transition duration-700 ease-out will-change-transform";
 const sectionLabelClass = "text-base font-extrabold uppercase tracking-[0.24em] text-[#167984] sm:text-lg";
 const cardLabelClass = "text-sm font-extrabold uppercase tracking-[0.2em] text-[#167984] sm:text-base";
+const assetPath = (path: string) => `${process.env.NEXT_PUBLIC_SITE_BASE_PATH ?? ""}${path}`;
 
 const socialLinks = [
   { name: "X", href: "#", icon: "x" },
@@ -193,7 +194,7 @@ export default function Home() {
           <div data-reveal data-delay="120ms" className={`${revealBase} hidden lg:mt-6 lg:block`}>
             <div className="hero-visual relative ml-auto h-[368px] w-full max-w-[620px] overflow-hidden xl:max-w-[680px]">
               <Image
-                src="/images/future-bridge-hero-light.png"
+                src={assetPath("/images/future-bridge-hero-light.png")}
                 alt="Future Bridgeの業務改善とAI活用を表す明るいビジュアル"
                 fill
                 priority
@@ -228,7 +229,7 @@ export default function Home() {
           {visualCards.map((card, index) => (
             <article key={card.src} data-reveal data-delay={`${index * 110}ms`} className={`${revealBase} group overflow-hidden border border-[#eadfce] bg-white shadow-xl shadow-[#e8ddd0]/50`}>
               <div className="relative aspect-[16/10] overflow-hidden">
-                <Image src={card.src} alt={card.alt} fill className="object-cover transition duration-700 group-hover:scale-105" />
+                <Image src={assetPath(card.src)} alt={card.alt} fill className="object-cover transition duration-700 group-hover:scale-105" />
                 <div className="image-sheen absolute inset-0" />
               </div>
               <div className="p-6">
@@ -308,7 +309,7 @@ export default function Home() {
           </div>
           <div data-reveal data-delay="140ms" className={`${revealBase} floating-panel overflow-hidden border border-white/80 bg-white/70 shadow-2xl shadow-[#d7c8b6]/40 backdrop-blur`}>
             <div className="relative aspect-[16/11] overflow-hidden">
-              <Image src="/images/consultation-bridge.png" alt="初回相談とIT伴走をイメージした明るいビジュアル" fill className="object-cover transition duration-700 hover:scale-105" />
+              <Image src={assetPath("/images/consultation-bridge.png")} alt="初回相談とIT伴走をイメージした明るいビジュアル" fill className="object-cover transition duration-700 hover:scale-105" />
               <div className="image-sheen absolute inset-0" />
             </div>
           </div>
